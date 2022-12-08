@@ -216,3 +216,56 @@ Example result:
   }
 }
 ```
+
+## Locations (Parking spots/Charging stations)
+A location has the following attributes:
+
+```
+{
+  "locationId",
+  "properties": {
+    "lat",
+    "lng"
+  },
+  "charging",
+  "rate"
+}
+```
+
+### Get all locations (parking spots and charging stations) in a city
+```
+GET /city/:city/parking
+```
+Generates a `getParkingspots` RPC event:
+```
+{
+  ...
+  "data": {
+    "location"
+  }  
+}
+```
+Example result:
+```
+[
+  {
+    "locationId": 34,
+    "properties": {
+      "lat": 57.699547164654355,
+      "lng": 11.979589539157711
+    },
+    "charging": false,
+    "rate": "c"
+  },
+  {
+    "locationId": 35,
+    "properties": {
+      "lat": 57.69853813372487,
+      "lng": 11.977529602634274
+    },
+    "charging": true,
+    "rate": "a"
+  },
+  ...
+]
+```
