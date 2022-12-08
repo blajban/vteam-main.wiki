@@ -34,46 +34,33 @@ Generates a `getScooters` RPC event:
 Example result:
 ```
 [
-    {
-        "scooterId": 1,
-        "status": "inactive",
-        "userId": 0,
-        "properties": {
-            "location": "goteborg",
-            "lat": 57.70217050702175,
-            "lng": 11.988655132881263,
-            "speed": "0",
-            "battery": "100"
-        },
-        "log": []
+  {
+    "scooterId": 1,
+    "status": "inactive",
+    "userId": 0,
+    "properties": {
+      "location": "goteborg",
+      "lat": 57.70217050702175,
+      "lng": 11.988655132881263,
+      "speed": "0",
+      "battery": "100"
     },
-    {
-        "scooterId": 3,
-        "status": "inactive",
-        "userId": 0,
-        "properties": {
-            "location": "goteborg",
-            "lat": 57.6944650257589,
-            "lng": 11.987281841865638,
-            "speed": "0",
-            "battery": "100"
-        },
-        "log": []
+    "log": []
+  },
+  {
+    "scooterId": 3,
+    "status": "inactive",
+    "userId": 0,
+    "properties": {
+      "location": "goteborg",
+      "lat": 57.6944650257589,
+      "lng": 11.987281841865638,
+      "speed": "0",
+      "battery": "100"
     },
-    {
-        "scooterId": 5,
-        "status": "inactive",
-        "userId": 0,
-        "properties": {
-            "location": "goteborg",
-            "lat": 57.68767550557455,
-            "lng": 11.975608868232825,
-            "speed": "0",
-            "battery": "100"
-        },
-        "log": []
-    },
-    ...
+    "log": []
+  },
+  ...
 ]
 ```
 
@@ -90,6 +77,24 @@ Generates a `getScooters` RPC event:
     "scooterId"
   }  
 }
+```
+Example result:
+```
+[
+  {
+    "scooterId": 5,
+    "status": "inactive",
+    "userId": 0,
+    "properties": {
+      "location": "goteborg",
+      "lat": 57.68767550557455,
+      "lng": 11.975608868232825,
+      "speed": "0",
+      "battery": "100"
+    },
+    "log": []
+  }
+]
 ```
 
 ### Add scooter to a city
@@ -112,6 +117,27 @@ Generates a `addScooter` RPC event:
   }  
 }
 ```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Scooter added",
+  "content": {
+    "scooterId": 500,
+    "status": "inactive",
+    "userId": 0,
+    "properties": {
+      "location": "goteborg",
+      "lat": 57.70217050702175,
+      "lng": 11.956726116767982,
+      "speed": 0,
+      "battery": 100
+    },
+    "log": []
+  }
+}
+```
+
 ### Update scooter in a city
 ```
 PUT /city/:city/scooter/:scooterId
@@ -136,6 +162,27 @@ Generates a `updateScooter` RPC event:
   }  
 }
 ```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Updated scooter",
+  "content": {
+    "scooterId": 500,
+    "status": "available",
+    "userId": 0,
+    "properties": {
+      "location": "goteborg",
+      "lat": 5,
+      "lng": 10,
+      "speed": 0,
+      "battery": 100
+    },
+    "log": []
+  }
+}
+```
+
 ### Remove scooter in a city
 ```
 DELETE /city/:city/scooter/:scooterId
@@ -147,5 +194,25 @@ Generates a `removeScooter` RPC event:
   "data": {
     "scooterId"
   }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Removed scooter",
+  "content": {
+    "scooterId": 3,
+    "status": "inactive",
+    "userId": 0,
+    "properties": {
+      "location": "goteborg",
+      "lat": 57.6944650257589,
+      "lng": 11.987281841865638,
+      "speed": "0",
+      "battery": "100"
+    },
+    "log": []
+  }
 }
 ```
