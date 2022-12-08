@@ -22,4 +22,33 @@ A scooter has the following attributes:
 ```
 GET /city/:city/scooter
 ```
+Generates a `getScooters` RPC event:
+```
+{
+  ...
+  "data": {
+    "location"
+  }  
+}
+```
 
+## Add scooter
+```
+POST /city/:city/scooter
+```
+Parameters:
+```
+"lng"
+"lat"
+```
+Generates a `addScooter` RPC event:
+```
+{
+  ...
+  "data": {
+    "lng",
+    "lat",
+    "location"
+  }  
+}
+```
