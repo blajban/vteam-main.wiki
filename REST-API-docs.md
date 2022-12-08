@@ -19,6 +19,7 @@ A scooter has the following attributes:
 ```
 
 ## Get all scooters
-
+```
 GET /city/:city/scooter
+```
 
