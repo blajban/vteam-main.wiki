@@ -31,6 +31,51 @@ Generates a `getScooters` RPC event:
   }  
 }
 ```
+Result:
+```
+[
+    {
+        "scooterId": 1,
+        "status": "inactive",
+        "userId": 0,
+        "properties": {
+            "location": "goteborg",
+            "lat": 57.70217050702175,
+            "lng": 11.988655132881263,
+            "speed": "0",
+            "battery": "100"
+        },
+        "log": []
+    },
+    {
+        "scooterId": 3,
+        "status": "inactive",
+        "userId": 0,
+        "properties": {
+            "location": "goteborg",
+            "lat": 57.6944650257589,
+            "lng": 11.987281841865638,
+            "speed": "0",
+            "battery": "100"
+        },
+        "log": []
+    },
+    {
+        "scooterId": 5,
+        "status": "inactive",
+        "userId": 0,
+        "properties": {
+            "location": "goteborg",
+            "lat": 57.68767550557455,
+            "lng": 11.975608868232825,
+            "speed": "0",
+            "battery": "100"
+        },
+        "log": []
+    },
+    ...
+]
+```
 
 ### Get scooter with specific ID in a city
 ```
