@@ -31,7 +31,7 @@ Generates a `getScooters` RPC event:
   }  
 }
 ```
-Result:
+Example result:
 ```
 [
     {
