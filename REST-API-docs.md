@@ -1,5 +1,46 @@
 # Gateway REST API documentation
 
+## Launch event flows
+
+### Rent scooter
+```
+GET /eventflows/rent_scooter/:scooterId/:userId
+```
+Generates a `rentScooter` event:
+```
+{
+  ...
+  "data": {
+    "scooterId",
+    "userId"
+  }  
+}
+```
+
+### Start simulation
+```
+GET /eventflows/simulate_scooters
+```
+Generates a `simulateScooters` event:
+```
+{
+  ...
+  "data": { }  
+}
+```
+
+### Stop simulation
+```
+GET /eventflows/stop_simulation
+```
+Generates a `stopSimulation` event:
+```
+{
+  ...
+  "data": { }  
+}
+```
+
 ## Scooters
 A scooter has the following attributes:
 
