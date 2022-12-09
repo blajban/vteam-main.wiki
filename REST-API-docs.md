@@ -489,7 +489,7 @@ Example result:
 
 ### Get user with specific ID
 ```
-GET /city/:city/scooter/:scooterId
+GET /users/:userId
 ```
 Generates a `getUsers` RPC event:
 ```
