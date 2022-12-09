@@ -647,3 +647,330 @@ Example result:
   }
 }
 ```
+
+## Invoices
+An invoice have the following attributes:
+
+```
+{
+  "invoiceId"
+  "userId",
+  "status",
+  "start": {
+    "lat",
+    "lng",
+    "time"  
+  },
+  "end": {
+    "lat",
+    "lng",
+    "time"  
+  },
+  "price"
+}
+```
+
+## Add invoice
+```
+POST /invoice
+```
+Required parameters:
+```
+"userId"
+"startLat"
+"startLng"
+"startTime"
+"endLat"
+"endLng"
+"endTime"
+```
+Generates a `addInvoice` RPC event:
+```
+{
+  ...
+  "data": {
+    "userId",
+    "start": {
+      "lat",
+      "lng",
+      "time"
+    },
+    "end": {
+      "lat",
+      "lng",
+      "time
+    }
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Invoice added",
+  "content": {
+    "invoiceId": 1,
+    "userId": 2,
+    "status": "pending",
+    "start": {
+      "lat": "45.43344324",
+      "lng": "32.454543654,
+      "time": "2022-11-01T11:00:00Z"  
+    },
+    "end": {
+      "lat": "58.58502",
+      "lng": "58.58502",
+      "time": "2022-11-01T11:00:00Z"
+    },
+    "price": 247.9
+  }
+}
+```
+
+### Get all invoices for a specific user
+```
+GET /invoice/user/:userId
+```
+Generates a `getInvoices` RPC event:
+```
+{
+  ...
+  "data": {
+    "userId"
+  }  
+}
+```
+Example result:
+```
+[
+  {
+    "invoiceId": 1,
+    "userId": 2,
+    "status": "paid",
+    "start": {
+      "lat": "45.43344324",
+      "lng": "32.454543654,
+      "time": "2022-11-01T11:00:00Z"  
+    },
+    "end": {
+      "lat": "58.58502",
+      "lng": "58.58502",
+      "time": "2022-11-01T11:00:00Z"
+    },
+    "price": 247.9
+  },
+  {
+    "invoiceId": 2,
+    "userId": 2,
+    "status": "pending",
+    "start": {
+      "lat": "45.43344324",
+      "lng": "32.454543654,
+      "time": "2022-12-01T11:00:00Z"  
+    },
+    "end": {
+      "lat": "58.58502",
+      "lng": "58.58502",
+      "time": "2022-12-01T11:00:00Z"
+    },
+    "price": 247.9
+  },
+  ...
+]
+```
+
+### Get invoice with a specific ID
+```
+GET /invoice/:invoiceId
+```
+Generates a `getInvoices` RPC event:
+```
+{
+  ...
+  "data": {
+    "invoiceId"
+  }  
+}
+```
+Example result:
+```
+[
+  {
+    "invoiceId": 1,
+    "userId": 2,
+    "status": "paid",
+    "start": {
+      "lat": "45.43344324",
+      "lng": "32.454543654,
+      "time": "2022-11-01T11:00:00Z"  
+    },
+    "end": {
+      "lat": "58.58502",
+      "lng": "58.58502",
+      "time": "2022-11-01T11:00:00Z"
+    },
+    "price": 247.9
+  }
+]
+```
+
+## Rates
+A rate has the following attributes:
+
+```
+"rateId": {
+  "name",
+  "tariff"
+}
+```
+
+## Get all rates
+```
+GET /rates
+```
+Generates a `getRates` RPC event:
+```
+{
+  ...
+  "data": { }  
+}
+```
+Example result:
+```
+[
+  {
+    "a": {
+      "name": "A rate name",
+      "tariff": 200
+    },
+    "b": {
+      "name": "Another rate name",
+      "tariff": 400
+    },
+    "c": {
+      "name": "Yet another rate name",
+      "tariff": 600
+    }
+  }
+]
+```
+
+## Get rate with specific ID
+```
+GET /rates/:rateId
+```
+Generates a `getRates` RPC event:
+```
+{
+  ...
+  "data": { 
+    "rateId"
+  }  
+}
+```
+Example result:
+```
+[
+  {
+    "a": {
+      "name": "A rate name",
+      "tariff": 200
+    }
+  }
+]
+```
+
+## Add rate
+```
+POST /rates
+```
+Required parameters:
+```
+"name"
+"tariff"
+```
+Generates a `addRate` RPC event:
+```
+{
+  ...
+  "data": { 
+    "tariff"
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Rate added",
+  "content": {
+      "d": {
+        "name": "Still a rate name",
+        "tariff": 600
+      }
+  }
+}
+```
+
+### Update rate
+```
+PUT /rates/:rateId
+```
+Optional parameters:
+```
+"name"
+"tariff"
+```
+Generates a `updateRate` RPC event:
+```
+{
+  ...
+  "data": {
+    "rateId",
+    "name",
+    "tariff"
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Updated rate",
+  "content": {
+    "d": {
+      "name": "This is a new name",
+      "tariff": 700
+    }
+  }
+}
+```
+
+### Remove rate
+```
+DELETE /rates/:rateId
+```
+Generates a `removeRate` RPC event:
+```
+{
+  ...
+  "data": {
+    "rateId"
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Removed rate",
+  "content": {
+    "d": {
+      "name": "This is a new name",
+      "tariff": 700
+    }
+  }
+}
+```
+
+
