@@ -217,12 +217,13 @@ Example result:
 }
 ```
 
-## Locations (Parking spots/Charging stations)
-A location has the following attributes:
+## Parking spots (including charging stations)
+A parking spot has the following attributes:
 
 ```
 {
-  "locationId",
+  "parkingId",
+  "location",
   "properties": {
     "lat",
     "lng"
@@ -232,11 +233,11 @@ A location has the following attributes:
 }
 ```
 
-### Get all locations (parking spots and charging stations) in a city
+### Get all parking spots (including charging stations) in a city
 ```
 GET /city/:city/parking
 ```
-Generates a `getParkingspots` RPC event:
+Generates a `getParkingSpots` RPC event:
 ```
 {
   ...
@@ -249,7 +250,8 @@ Example result:
 ```
 [
   {
-    "locationId": 34,
+    "parkingId": 34,
+    "location": goteborg,
     "properties": {
       "lat": 57.699547164654355,
       "lng": 11.979589539157711
@@ -258,7 +260,8 @@ Example result:
     "rate": "c"
   },
   {
-    "locationId": 35,
+    "parkingId": 35,
+    "location": goteborg,
     "properties": {
       "lat": 57.69853813372487,
       "lng": 11.977529602634274
@@ -267,5 +270,249 @@ Example result:
     "rate": "a"
   },
   ...
+]
+```
+
+### Get all charging stations (parking spots where charging is true) in a city
+```
+GET /city/:city/charging
+```
+Generates a `getChargingstations` RPC event:
+```
+{
+  ...
+  "data": {
+    "location"
+  }  
+}
+```
+Example result:
+```
+[
+  {
+    "parkingId": 24,
+    "location": goteborg,
+    "properties": {
+      "lat": 57.699547164654355,
+      "lng": 11.979589539157711
+    },
+    "charging": true,
+    "rate": "c"
+  },
+  {
+    "parkingId": 25,
+    "location": goteborg,
+    "properties": {
+      "lat": 57.69853813372487,
+      "lng": 11.977529602634274
+    },
+    "charging": true,
+    "rate": "a"
+  },
+  ...
+]
+```
+
+### Add parking spot (including charging station) to a city
+```
+POST /city/:city/parking
+```
+Required parameters:
+```
+"lng"
+"lat"
+"charging"
+"rate"
+```
+Generates a `addParkingSpot` RPC event:
+```
+{
+  ...
+  "data": {
+    "lng",
+    "lat",
+    "charging",
+    "rate",
+    "location"
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Parkingspot added",
+  "content": {
+    "parkingId": 500,
+    "location": "goteborg",
+    "properties": {
+      "lat": 57.70217050702175,
+      "lng": 11.956726116767982
+    },
+    "charging": true,
+    "rate": "a"
+  }
+}
+```
+
+### Update parking spot (including charging station) in a city
+```
+PUT /city/:city/parking/:parkingId
+```
+Optional parameters:
+```
+"location"
+"lng"
+"lat"
+"charging"
+"rate"
+```
+Generates a `updateParkingSpot` RPC event:
+```
+{
+  ...
+  "data": {
+    "parkingId",
+    "location",
+    "lng",
+    "lat",
+    "charging",
+    "rate"
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Updated parkingspot",
+  "content": {
+    "parkingId": 500,
+    "location": "goteborg",
+    "properties": {
+      "lat": 57.70217050702175,
+      "lng": 11.956726116767982
+    },
+    "charging": false,
+    "rate": "a"
+  }
+}
+```
+
+### Remove parking spot (or charigng station) in a city
+```
+DELETE /city/:city/parking/:parkingId
+```
+Generates a `removeParkingSpot` RPC event:
+```
+{
+  ...
+  "data": {
+    "parkingId"
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Removed parkingspot",
+  "content": {
+    "parkingId": 500,
+    "location": "goteborg",
+    "properties": {
+      "lat": 57.70217050702175,
+      "lng": 11.956726116767982
+    },
+    "charging": false,
+    "rate": "a"
+  }
+}
+```
+
+## Users
+A user has the following attributes:
+
+```
+{
+  "userId",
+  "name",
+  "mobile",
+  "mail",
+  "city",
+  "address",
+  "zip",
+  "admin",
+  "balance"
+}
+```
+
+### Get all users
+```
+GET /users
+```
+Generates a `getUsers` RPC event:
+```
+{
+  ...
+  "data": { }  
+}
+```
+Example result:
+```
+[
+  {
+    "userId": 2,
+    "name": "Sanna Wahlgren",
+    "mobile": "0705554933",
+    "mail": "sanna.wahlgren@torhamn.com",
+    "city": "Torhamn",
+    "address": "Torhamnsstigen 35",
+    "zip": "37042",
+    "admin": false,
+    "balance": 0
+  },
+  {
+    "userId": 3,
+    "name": "Anni Öhrn",
+    "mobile": "0705554085",
+    "mail": "anni.ohrn@karlskrona.com",
+    "city": "Karlskrona",
+    "address": "Karlskronagatan 24",
+    "zip": "37130",
+    "admin": false,
+    "balance": 0
+  },
+  ...
+]
+```
+
+### Get user with specific ID
+```
+GET /city/:city/scooter/:scooterId
+```
+Generates a `getUsers` RPC event:
+```
+{
+  ...
+  "data": {
+    "userId"
+  }  
+}
+```
+Example result:
+```
+[
+  {
+    "userId": 2,
+    "name": "Sanna Wahlgren",
+    "mobile": "0705554933",
+    "mail": "sanna.wahlgren@torhamn.com",
+    "city": "Torhamn",
+    "address": "Torhamnsstigen 35",
+    "zip": "37042",
+    "admin": false,
+    "balance": 0
+  }
 ]
 ```
