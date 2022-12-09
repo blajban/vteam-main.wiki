@@ -670,7 +670,7 @@ An invoice have the following attributes:
 }
 ```
 
-## Add invoice
+### Add invoice
 ```
 POST /invoice
 ```
@@ -824,7 +824,7 @@ A rate has the following attributes:
 }
 ```
 
-## Get all rates
+### Get all rates
 ```
 GET /rates
 ```
@@ -855,7 +855,7 @@ Example result:
 ]
 ```
 
-## Get rate with specific ID
+### Get rate with specific ID
 ```
 GET /rates/:rateId
 ```
@@ -880,7 +880,7 @@ Example result:
 ]
 ```
 
-## Add rate
+### Add rate
 ```
 POST /rates
 ```
