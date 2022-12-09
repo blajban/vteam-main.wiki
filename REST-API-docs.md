@@ -516,3 +516,134 @@ Example result:
   }
 ]
 ```
+
+### Add user
+```
+POST /users
+```
+Required parameters:
+```
+"name"
+"mobile"
+"mail"
+"city"
+"address"
+"zip"
+"admin"
+```
+Generates a `addUser` RPC event:
+```
+{
+  ...
+  "data": {
+    "name",
+    "mobile",
+    "mail",
+    "city",
+    "address",
+    "zip",
+    "admin"
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "User added",
+  "content": {
+    "userId": 25,
+    "name": "Sanna Wahlgren",
+    "mobile": "0705554933",
+    "mail": "sanna.wahlgren@torhamn.com",
+    "city": "Torhamn",
+    "address": "Torhamnsstigen 35",
+    "zip": "37042",
+    "admin": false,
+    "balance": 0
+  }
+}
+```
+
+### Update user
+```
+PUT /users/:userId
+```
+Optional parameters:
+```
+"name"
+"mobile"
+"mail"
+"city"
+"address"
+"zip"
+"admin"
+"balance"
+```
+Generates a `updateUser` RPC event:
+```
+{
+  ...
+  "data": {
+    "userId",
+    "name",
+    "mobile",
+    "mail",
+    "city",
+    "address",
+    "zip",
+    "admin",
+    "balance"
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Updated user",
+  "content": {
+    "userId": 25,
+    "name": "Sanna Wahlgren",
+    "mobile": "0705554933",
+    "mail": "sanna.wahlgren@torhamn.com",
+    "city": "Torhamn",
+    "address": "Torhamnsstigen 35",
+    "zip": "37042",
+    "admin": false,
+    "balance": 500
+  }
+}
+```
+
+### Remove user
+```
+DELETE /users/:userId
+```
+Generates a `removeUser` RPC event:
+```
+{
+  ...
+  "data": {
+    "userId"
+  }  
+}
+```
+Example result:
+```
+{
+  "code": "200",
+  "description": "Removed parkingspot",
+  "content": {
+    "userId": 35,
+    "name": "Sanna Wahlgren",
+    "mobile": "0705554933",
+    "mail": "sanna.wahlgren@torhamn.com",
+    "city": "Torhamn",
+    "address": "Torhamnsstigen 35",
+    "zip": "37042",
+    "admin": false,
+    "balance": 0
+  }
+}
+```
