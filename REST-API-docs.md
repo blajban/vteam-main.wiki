@@ -314,46 +314,6 @@ Example result:
 ]
 ```
 
-### Get all charging stations (parking spots where charging is true) in a city
-```
-GET /city/:city/charging
-```
-Generates a `getChargingstations` RPC event:
-```
-{
-  ...
-  "data": {
-    "location"
-  }  
-}
-```
-Example result:
-```
-[
-  {
-    "parkingId": 24,
-    "location": goteborg,
-    "properties": {
-      "lat": 57.699547164654355,
-      "lng": 11.979589539157711
-    },
-    "charging": true,
-    "rate": "c"
-  },
-  {
-    "parkingId": 25,
-    "location": goteborg,
-    "properties": {
-      "lat": 57.69853813372487,
-      "lng": 11.977529602634274
-    },
-    "charging": true,
-    "rate": "a"
-  },
-  ...
-]
-```
-
 ### Add parking spot (including charging station) to a city
 ```
 POST /city/:city/parking
