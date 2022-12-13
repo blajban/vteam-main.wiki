@@ -320,39 +320,29 @@ POST /city/:city/parking
 ```
 Required parameters:
 ```
-"lng"
-"lat"
-"charging"
-"rate"
+location: city<string>,
+object: {propreties:{lat: <string>, lng: <string>}, "charging": <bool>, "rate": <string>}
+
 ```
 Generates a `addParkingSpot` RPC event:
 ```
 {
   ...
   "data": {
-    "lng",
-    "lat",
-    "charging",
-    "rate",
-    "location"
+    location: req.body.location,
+    object: req.body.object
   }  
 }
 ```
 Example result:
 ```
 {
-  "code": "200",
-  "description": "Parkingspot added",
-  "content": {
-    "parkingId": 500,
-    "location": "goteborg",
-    "properties": {
-      "lat": 57.70217050702175,
-      "lng": 11.956726116767982
-    },
-    "charging": true,
-    "rate": "a"
-  }
+    "code": "200",
+    "description": "Parkingspot added",
+    "content": {
+        "acknowledged": true,
+        "insertedId": "6398fa3a14e1fbc039e116bd"
+    }
 }
 ```
 
