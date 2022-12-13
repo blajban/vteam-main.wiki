@@ -348,7 +348,7 @@ Example result:
 
 ### Update parking spot (including charging station) in a city
 ```
-PUT /city/:city/parking/:parkingId
+PUT /city/:city/parking
 ```
 Required parameters:
 ```
@@ -384,17 +384,25 @@ Example result:
 }
 ```
 
-### Remove parking spot (or charigng station) in a city
+### Remove parking spot in a city
 ```
-DELETE /city/:city/parking/:parkingId
+DELETE /city/:city/parking
+```
+Required parameters:
+```
+location: city<string>
+object: {_id: <stromg>}
+
 ```
 Generates a `removeParkingSpot` RPC event:
 ```
 {
-  ...
-  "data": {
-    "parkingId"
-  }  
+    "code": "200",
+    "description": "Removed parkingspot",
+    "content": {
+        "acknowledged": true,
+        "deletedCount": 1
+    }
 }
 ```
 Example result:
