@@ -349,12 +349,11 @@ Example result:
 ### Update parking spot (including charging station) in a city
 ```
 PUT /city/:city/parking/:parkingId
-
+```
 Required parameters:
 ```
 location: city<string>
 
-```
 ```
 Optional parameters:
 ```
