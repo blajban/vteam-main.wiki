@@ -349,44 +349,42 @@ Example result:
 ### Update parking spot (including charging station) in a city
 ```
 PUT /city/:city/parking/:parkingId
+
+Required parameters:
+```
+location: city<string>
+
+```
 ```
 Optional parameters:
 ```
-"location"
-"lng"
-"lat"
-"charging"
-"rate"
+Required parameters:
+```
+object: {properties:{lat: <string>, lng: <string>}, "charging": <bool>, "rate": <string>}
+```
 ```
 Generates a `updateParkingSpot` RPC event:
 ```
 {
   ...
   "data": {
-    "parkingId",
-    "location",
-    "lng",
-    "lat",
-    "charging",
-    "rate"
+    location: location,
+    object: object
   }  
 }
 ```
 Example result:
 ```
 {
-  "code": "200",
-  "description": "Updated parkingspot",
-  "content": {
-    "parkingId": 500,
-    "location": "goteborg",
-    "properties": {
-      "lat": 57.70217050702175,
-      "lng": 11.956726116767982
-    },
-    "charging": false,
-    "rate": "a"
-  }
+    "code": "200",
+    "description": "Updated parkingspot",
+    "content": {
+        "acknowledged": true,
+        "modifiedCount": 1,
+        "upsertedId": null,
+        "upsertedCount": 0,
+        "matchedCount": 1
+    }
 }
 ```
 
