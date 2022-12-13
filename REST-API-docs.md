@@ -321,7 +321,7 @@ POST /city/:city/parking
 Required parameters:
 ```
 location: city<string>,
-object: {propreties:{lat: <string>, lng: <string>}, "charging": <bool>, "rate": <string>}
+object: {properties:{lat: <string>, lng: <string>}, "charging": <bool>, "rate": <string>}
 
 ```
 Generates a `addParkingSpot` RPC event:
@@ -329,8 +329,8 @@ Generates a `addParkingSpot` RPC event:
 {
   ...
   "data": {
-    location: req.body.location,
-    object: req.body.object
+    location: location,
+    object: object
   }  
 }
 ```
