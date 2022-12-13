@@ -476,7 +476,7 @@ A user has the following attributes:
 
 ```
 {
-  "userId",
+  "_id",
   "name",
   "mobile",
   "mail",
@@ -503,7 +503,7 @@ Example result:
 ```
 [
   {
-    "userId": 2,
+    "_id": 2,
     "name": "Sanna Wahlgren",
     "mobile": "0705554933",
     "mail": "sanna.wahlgren@torhamn.com",
@@ -514,7 +514,7 @@ Example result:
     "balance": 0
   },
   {
-    "userId": 3,
+    "_id": 3,
     "name": "Anni Öhrn",
     "mobile": "0705554085",
     "mail": "anni.ohrn@karlskrona.com",
@@ -537,7 +537,7 @@ Generates a `getUsers` RPC event:
 {
   ...
   "data": {
-    "userId"
+    "_id"
   }  
 }
 ```
@@ -545,7 +545,7 @@ Example result:
 ```
 [
   {
-    "userId": 2,
+    "_id": 2,
     "name": "Sanna Wahlgren",
     "mobile": "0705554933",
     "mail": "sanna.wahlgren@torhamn.com",
@@ -571,6 +571,7 @@ Required parameters:
 "address"
 "zip"
 "admin"
+"balance"
 ```
 Generates a `addUser` RPC event:
 ```
@@ -583,7 +584,8 @@ Generates a `addUser` RPC event:
     "city",
     "address",
     "zip",
-    "admin"
+    "admin",
+    "balance"
   }  
 }
 ```
@@ -593,7 +595,7 @@ Example result:
   "code": "200",
   "description": "User added",
   "content": {
-    "userId": 25,
+    "_id": 25,
     "name": "Sanna Wahlgren",
     "mobile": "0705554933",
     "mail": "sanna.wahlgren@torhamn.com",
@@ -626,7 +628,7 @@ Generates a `updateUser` RPC event:
 {
   ...
   "data": {
-    "userId",
+    "_id",
     "name",
     "mobile",
     "mail",
@@ -644,7 +646,7 @@ Example result:
   "code": "200",
   "description": "Updated user",
   "content": {
-    "userId": 25,
+    "_id": 25,
     "name": "Sanna Wahlgren",
     "mobile": "0705554933",
     "mail": "sanna.wahlgren@torhamn.com",
@@ -666,7 +668,7 @@ Generates a `removeUser` RPC event:
 {
   ...
   "data": {
-    "userId"
+    "_id"
   }  
 }
 ```
@@ -676,7 +678,7 @@ Example result:
   "code": "200",
   "description": "Removed parkingspot",
   "content": {
-    "userId": 35,
+    "_id": 35,
     "name": "Sanna Wahlgren",
     "mobile": "0705554933",
     "mail": "sanna.wahlgren@torhamn.com",
