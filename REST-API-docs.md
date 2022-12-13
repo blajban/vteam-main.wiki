@@ -357,8 +357,6 @@ location: city<string>
 ```
 Optional parameters:
 ```
-Required parameters:
-```
 object: {properties:{lat: <string>, lng: <string>}, "charging": <bool>, "rate": <string>}
 ```
 Generates a `updateParkingSpot` RPC event:
