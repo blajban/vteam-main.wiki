@@ -397,29 +397,22 @@ object: {_id: <stromg>}
 Generates a `removeParkingSpot` RPC event:
 ```
 {
+  ...
+  "data": {
+    location: location,
+    object: object
+  }  
+}
+```
+Example result:
+```
+{
     "code": "200",
     "description": "Removed parkingspot",
     "content": {
         "acknowledged": true,
         "deletedCount": 1
     }
-}
-```
-Example result:
-```
-{
-  "code": "200",
-  "description": "Removed parkingspot",
-  "content": {
-    "parkingId": 500,
-    "location": "goteborg",
-    "properties": {
-      "lat": 57.70217050702175,
-      "lng": 11.956726116767982
-    },
-    "charging": false,
-    "rate": "a"
-  }
 }
 ```
 
