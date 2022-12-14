@@ -872,14 +872,17 @@ POST /rates
 ```
 Required parameters:
 ```
-"name"
-"tariff"
+id <string>
+name <string>
+tariff <number>
 ```
 Generates a `addRate` RPC event:
 ```
 {
   ...
-  "data": { 
+  "data": {
+    "id"
+    "name"
     "tariff"
   }  
 }
@@ -887,75 +890,76 @@ Generates a `addRate` RPC event:
 Example result:
 ```
 {
-  "code": "200",
-  "description": "Rate added",
-  "content": {
-      "d": {
-        "name": "Still a rate name",
-        "tariff": 600
-      }
-  }
+    "code": "200",
+    "description": "Rate added",
+    "content": {
+        "acknowledged": true,
+        "insertedId": "6399cb8149d7719838f879a1"
+    }
 }
 ```
 
 ### Update rate
 ```
-PUT /rates/:rateId
+PUT /rates
+```
+Required parameters:
+```
+_id: <string>
 ```
 Optional parameters:
 ```
-"name"
-"tariff"
+object: {id: <string>, name: <string>, tariff: <number>}
 ```
 Generates a `updateRate` RPC event:
 ```
 {
   ...
   "data": {
-    "rateId",
-    "name",
-    "tariff"
+    (object: {id: <string>, name: <string>, tariff: <number>})
   }  
 }
 ```
 Example result:
 ```
 {
-  "code": "200",
-  "description": "Updated rate",
-  "content": {
-    "d": {
-      "name": "This is a new name",
-      "tariff": 700
+    "code": "200",
+    "description": "Updated rate",
+    "content": {
+        "acknowledged": true,
+        "modifiedCount": 1,
+        "upsertedId": null,
+        "upsertedCount": 0,
+        "matchedCount": 1
     }
-  }
 }
 ```
 
 ### Remove rate
 ```
-DELETE /rates/:rateId
+DELETE /rates
+```
+Required parameters:
+```
+_id: <string>
 ```
 Generates a `removeRate` RPC event:
 ```
 {
   ...
   "data": {
-    "rateId"
-  }  
+    _id  }  
 }
 ```
 Example result:
 ```
 {
-  "code": "200",
-  "description": "Removed rate",
-  "content": {
-    "d": {
-      "name": "This is a new name",
-      "tariff": 700
+    "code": "200",
+    "description": "Removed rate",
+    "content": {
+        "acknowledged": true,
+        "deletedCount": 1
     }
-  }
 }
 ```
 
