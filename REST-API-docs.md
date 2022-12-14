@@ -826,20 +826,18 @@ Generates a `getRates` RPC event:
 Example result:
 ```
 [
-  {
-    "a": {
-      "name": "A rate name",
-      "tariff": 200
+    {
+        "_id": "6399c9588dd5e3c5c17a69c3",
+        "id": "a",
+        "name": "A rate name",
+        "tariff": 200
     },
-    "b": {
-      "name": "Another rate name",
-      "tariff": 400
-    },
-    "c": {
-      "name": "Yet another rate name",
-      "tariff": 600
+    {
+        "_id": "6399c9588dd5e3c5c17a69c4",
+        "id": "b",
+        "name": "Another rate name",
+        "tariff": 400
     }
-  }
 ]
 ```
 
