@@ -808,6 +808,7 @@ A rate has the following attributes:
 ```
 "rateId": {
   "name",
+  "id",
   "tariff"
 }
 ```
@@ -838,31 +839,6 @@ Example result:
         "name": "Another rate name",
         "tariff": 400
     }
-]
-```
-
-### Get rate with specific ID
-```
-GET /rates/:rateId
-```
-Generates a `getRates` RPC event:
-```
-{
-  ...
-  "data": { 
-    "rateId"
-  }  
-}
-```
-Example result:
-```
-[
-  {
-    "a": {
-      "name": "A rate name",
-      "tariff": 200
-    }
-  }
 ]
 ```
 
@@ -916,7 +892,7 @@ Generates a `updateRate` RPC event:
 {
   ...
   "data": {
-    (object: {id: <string>, name: <string>, tariff: <number>})
+    object: {id: <string>, name: <string>, tariff: <number>}
   }  
 }
 ```
