@@ -702,7 +702,7 @@ Example result:
     "status": "pending",
     "start": {
       "lat": "45.43344324",
-      "lng": "32.454543654,
+      "lng": "32.454543654",
       "time": "2022-11-01T11:00:00Z"  
     },
     "end": {
