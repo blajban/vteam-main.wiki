@@ -17,6 +17,21 @@ Generates a `rentScooter` event:
 }
 ```
 
+### Park scooter
+```
+GET /eventflows/rent_scooter/:scooterId
+```
+Generates a `parkScooter` event:
+```
+{
+  ...
+  "data": {
+    "scooterId"
+  }  
+}
+```
+
+
 ### Start simulation
 ```
 GET /eventflows/simulate_scooters
