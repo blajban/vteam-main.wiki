@@ -74,6 +74,20 @@ A scooter has the following attributes:
 }
 ```
 
+### Add a number of random scooters to system
+```
+GET /addRandomScooters/:number
+```
+Generates a `addRandomScooters` event.
+```
+{
+  ...
+  "data": {
+    "number"
+  }  
+}
+```
+
 ### Get all scooters in a city
 ```
 GET /city/:city/scooter
