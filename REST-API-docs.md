@@ -46,7 +46,7 @@ A scooter has the following attributes:
 
 ```
 {
-  "scooterId",
+  "_id",
   "status",
   "userId",
   "properties": {
@@ -76,7 +76,7 @@ Example result:
 ```
 [
   {
-    "scooterId": 1,
+    "_id": 1,
     "status": "inactive",
     "userId": 0,
     "properties": {
@@ -89,7 +89,7 @@ Example result:
     "log": []
   },
   {
-    "scooterId": 3,
+    "_id": 3,
     "status": "inactive",
     "userId": 0,
     "properties": {
@@ -123,7 +123,7 @@ Example result:
 ```
 [
   {
-    "scooterId": 5,
+    "_id": 5,
     "status": "inactive",
     "userId": 0,
     "properties": {
@@ -164,7 +164,7 @@ Example result:
   "code": "200",
   "description": "Scooter added",
   "content": {
-    "scooterId": 500,
+    "_id": 500,
     "status": "inactive",
     "userId": 0,
     "properties": {
@@ -195,7 +195,7 @@ Generates a `updateScooter` RPC event:
 {
   ...
   "data": {
-    "scooterId",
+    "_id",
     "status",
     "location",
     "lat",
@@ -209,7 +209,7 @@ Example result:
   "code": "200",
   "description": "Updated scooter",
   "content": {
-    "scooterId": 500,
+    "_id": 500,
     "status": "available",
     "userId": 0,
     "properties": {
@@ -243,7 +243,7 @@ Example result:
   "code": "200",
   "description": "Removed scooter",
   "content": {
-    "scooterId": 3,
+    "_id": 3,
     "status": "inactive",
     "userId": 0,
     "properties": {
