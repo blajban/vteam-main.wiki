@@ -19,7 +19,7 @@ Generates a `rentScooter` event:
 
 ### Park scooter
 ```
-GET /eventflows/rent_scooter/:scooterId
+GET /eventflows/park_scooter/:scooterId
 ```
 Generates a `parkScooter` event:
 ```
