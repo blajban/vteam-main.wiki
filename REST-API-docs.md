@@ -1,5 +1,18 @@
 # Gateway REST API documentation
 
+## API key
+```
+GET /api-key
+```
+Example result:
+```
+{
+  "code": 200,
+  "description": "API key generated",
+  "key": "8aq2mhN65xSv1gV/6uMiWjp9mEstuHK50iFIZ984v9c="
+}
+```
+
 ## Launch event flows
 
 ### Rent scooter
