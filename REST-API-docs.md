@@ -69,6 +69,21 @@ Generates a `stopSimulation` event:
 }
 ```
 
+### Add a number of random scooters to system
+```
+GET /eventflows/addRandomScooters/:city/:number
+```
+Generates a `addRandomScooters` event.
+```
+{
+  ...
+  "data": {
+    "number",
+    "city"
+  }  
+}
+```
+
 ## Scooters
 A scooter has the following attributes:
 
@@ -84,21 +99,6 @@ A scooter has the following attributes:
     "speed",
     "battery"
   }
-}
-```
-
-### Add a number of random scooters to system
-```
-GET /addRandomScooters/:city/:number
-```
-Generates a `addRandomScooters` event.
-```
-{
-  ...
-  "data": {
-    "number",
-    "city"
-  }  
 }
 ```
 
