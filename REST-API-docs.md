@@ -396,11 +396,10 @@ PUT /city/:city/parking
 Required parameters:
 ```
 location: city<string>
-
 ```
 Optional parameters:
 ```
-object: {properties:{lat: <string>, lng: <string>}, "charging": <bool>, "rate": <string>}
+object: {_id: <string>, properties:{lat: <string>, lng: <string>}, "charging": <bool>, "rate": <string>}
 ```
 Generates a `updateParkingSpot` RPC event:
 ```
