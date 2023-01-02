@@ -551,6 +551,7 @@ POST /users
 ```
 Required parameters:
 ```
+"_id"
 "name"
 "mobile"
 "mail"
@@ -565,6 +566,7 @@ Generates a `addUser` RPC event:
 {
   ...
   "data": {
+    "_id",
     "name",
     "mobile",
     "mail",
@@ -663,7 +665,7 @@ Example result:
 ```
 {
   "code": "200",
-  "description": "Removed parkingspot",
+  "description": "Removed user",
   "content": {
     "_id": 35,
     "name": "Sanna Wahlgren",
