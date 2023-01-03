@@ -17,7 +17,7 @@ Example result:
 
 ### Rent scooter
 ```
-GET /eventflows/rent_scooter/:scooterId/:userId
+GET /eventflows/rent_scooter/:scooterId/:userId/:loginId
 ```
 Generates a `rentScooter` event:
 ```
@@ -32,7 +32,7 @@ Generates a `rentScooter` event:
 
 ### Park scooter
 ```
-GET /eventflows/park_scooter/:scooterId
+GET /eventflows/park_scooter/:scooterId/:loginId
 ```
 Generates a `parkScooter` event:
 ```
@@ -47,7 +47,7 @@ Generates a `parkScooter` event:
 
 ### Start simulation
 ```
-GET /eventflows/simulate_scooters
+GET /eventflows/simulate_scooters/:loginId
 ```
 Generates a `simulateScooters` event:
 ```
@@ -59,7 +59,7 @@ Generates a `simulateScooters` event:
 
 ### Stop simulation
 ```
-GET /eventflows/stop_simulation
+GET /eventflows/stop_simulation/:loginId
 ```
 Generates a `stopSimulation` event:
 ```
@@ -71,7 +71,7 @@ Generates a `stopSimulation` event:
 
 ### Add a number of random scooters to system
 ```
-GET /eventflows/addRandomScooters/:city/:number
+GET /eventflows/addRandomScooters/:city/:number/:loginId
 ```
 Generates a `addRandomScooters` event.
 ```
@@ -150,7 +150,7 @@ Example result:
 
 ### Get scooter with specific ID in a city
 ```
-GET /city/:city/scooter/:scooterId
+GET /city/:city/scooter/:scooterId/
 ```
 Generates a `getScooters` RPC event:
 ```
@@ -183,7 +183,7 @@ Example result:
 
 ### Add scooter to a city
 ```
-POST /city/:city/scooter
+POST /city/:city/scooter/:loginId
 ```
 Required parameters:
 ```
@@ -224,7 +224,7 @@ Example result:
 
 ### Update scooter in a city
 ```
-PUT /city/:city/scooter/:scooterId
+PUT /city/:city/scooter/:scooterId/:loginId
 ```
 Optional parameters:
 ```
@@ -269,7 +269,7 @@ Example result:
 
 ### Remove scooter in a city
 ```
-DELETE /city/:city/scooter/:scooterId
+DELETE /city/:city/scooter/:scooterId/:loginId
 ```
 Generates a `removeScooter` RPC event:
 ```
@@ -359,7 +359,7 @@ Example result:
 
 ### Add parking spot (including charging station) to a city
 ```
-POST /city/:city/parking
+POST /city/:city/parking/:loginId
 ```
 Required parameters:
 ```
@@ -391,7 +391,7 @@ Example result:
 
 ### Update parking spot (including charging station) in a city
 ```
-PUT /city/:city/parking
+PUT /city/:city/parking/:loginId
 ```
 Required parameters:
 ```
@@ -428,7 +428,7 @@ Example result:
 
 ### Remove parking spot in a city
 ```
-DELETE /city/:city/parking
+DELETE /city/:city/parking/:loginId
 ```
 Required parameters:
 ```
@@ -477,7 +477,7 @@ A user has the following attributes:
 
 ### Get all users
 ```
-GET /users
+GET /users/:loginId
 ```
 Generates a `getUsers` RPC event:
 ```
@@ -517,7 +517,7 @@ Example result:
 
 ### Get user with specific ID
 ```
-GET /users/:userId
+GET /users/:loginId/:userId
 ```
 Generates a `getUsers` RPC event:
 ```
@@ -547,7 +547,7 @@ Example result:
 
 ### Add user
 ```
-POST /users
+POST /users/loginId
 ```
 Required parameters:
 ```
@@ -599,7 +599,7 @@ Example result:
 
 ### Update user
 ```
-PUT /users/:userId
+PUT /users/:loginId/:userId
 ```
 Optional parameters:
 ```
@@ -650,7 +650,7 @@ Example result:
 
 ### Remove user
 ```
-DELETE /users/:userId
+DELETE /users/:loginId/:userId
 ```
 Generates a `removeUser` RPC event:
 ```
@@ -704,7 +704,7 @@ An invoice have the following attributes:
 
 ### Add invoice
 ```
-POST /invoice
+POST /invoice/:loginId
 ```
 Required parameters:
 ```
@@ -761,7 +761,7 @@ Example result:
 
 ### Get all invoices for a specific user
 ```
-GET /invoice/user/:userId
+GET /invoice/:loginId/user/:userId
 ```
 Generates a `getInvoices` RPC event:
 ```
@@ -815,7 +815,7 @@ Time given in YYYY-MM-DD|HH:MM:SS
 
 ### Get invoice with a specific ID
 ```
-GET /invoice/:invoiceId
+GET /invoice/:loginId/:invoiceId
 ```
 Generates a `getInvoices` RPC event:
 ```
@@ -892,7 +892,7 @@ Example result:
 
 ### Add rate
 ```
-POST /rates
+POST /rates/:loginId
 ```
 Required parameters:
 ```
@@ -925,7 +925,7 @@ Example result:
 
 ### Update rate
 ```
-PUT /rates
+PUT /rates/:loginId
 ```
 Required parameters:
 ```
@@ -961,7 +961,7 @@ Example result:
 
 ### Remove rate
 ```
-DELETE /rates
+DELETE /rates/:loginId
 ```
 Required parameters:
 ```
