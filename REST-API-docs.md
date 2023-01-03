@@ -896,9 +896,11 @@ POST /rates/:loginId
 ```
 Required parameters:
 ```
+newRate: {
 id <string>
 name <string>
 tariff <number>
+}
 ```
 Generates a `addRate` RPC event:
 ```
