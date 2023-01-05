@@ -1,5 +1,22 @@
 # Gateway REST API documentation
 
+## Versioning
+
+Use /v1 with all calls like this:
+
+```
+GET /v1/api-key
+GET /v1/city/:city/scooter
+``
+
+## Authentication
+API key should be included as a header in all requests. Personal OAuth token should be included in all requests where loginId is required.
+
+```
+x-api-key: <api-key>
+x-access-token: <user-token>
+``` 
+
 ## API key
 ```
 GET /api-key
