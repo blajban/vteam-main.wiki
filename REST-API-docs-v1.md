@@ -248,6 +248,7 @@ Optional parameters:
 "location"
 "lat"
 "lng"
+"battery"
 ```
 Generates a `updateScooter` RPC event:
 ```
