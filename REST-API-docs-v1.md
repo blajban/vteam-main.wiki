@@ -702,7 +702,7 @@ An invoice have the following attributes:
 
 ```
 {
-  "invoiceId"
+  "_id"
   "userId",
   "status",
   "start": {
@@ -725,13 +725,19 @@ POST /invoice/:loginId
 ```
 Required parameters:
 ```
-"userId"
-"startLat"
-"startLng"
-"startTime"
-"endLat"
-"endLng"
-"endTime"
+"invoice": {
+  "userId",
+  "start": {
+    "lat",
+    "lng",
+    "time"
+  },
+  "end": {
+    "lat",
+    "lng",
+    "time
+  },
+  "price"
 ```
 Generates a `addInvoice` RPC event:
 ```
@@ -758,22 +764,24 @@ Example result:
   "code": "200",
   "description": "Invoice added",
   "content": {
-    "invoiceId": 1,
+    "_id": 1,
     "userId": 2,
     "status": "pending",
     "start": {
       "lat": "45.43344324",
       "lng": "32.454543654",
-      "time": "2022-11-01T11:00:00Z"  
+      "time": "2022-11-01|11:25:32"  
     },
     "end": {
       "lat": "58.58502",
       "lng": "58.58502",
-      "time": "2022-11-01T11:00:00Z"
+      "time": "2022-11-01|11:32:03"
     },
     "price": 247.9
   }
 }
+
+Time given in YYYY-MM-DD|HH:MM:SS
 ```
 
 ### Get all invoices for a specific user
@@ -793,7 +801,7 @@ Example result:
 ```
 [
   {
-    "invoiceId": 1,
+    "_id": 1,
     "userId": 2,
     "status": "paid",
     "start": {
@@ -809,7 +817,7 @@ Example result:
     "price": 247.9
   },
   {
-    "invoiceId": 2,
+    "_id": 2,
     "userId": 2,
     "status": "pending",
     "start": {
@@ -847,7 +855,7 @@ Example result:
 ```
 [
   {
-    "invoiceId": 1,
+    "_id": 1,
     "userId": 2,
     "status": "paid",
     "start": {
