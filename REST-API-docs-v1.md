@@ -879,11 +879,10 @@ Time given in YYYY-MM-DD|HH:MM:SS
 A rate has the following attributes:
 
 ```
-"rateId": {
-  "name",
-  "id",
-  "tariff"
-}
+"_id"
+"id"
+"name"
+"tariff"
 ```
 
 ### Get all rates
@@ -922,9 +921,9 @@ POST /rates/:loginId
 Required parameters:
 ```
 newRate: {
-id <string>
-name <string>
-tariff <number>
+  id <string>
+  name <string>
+  tariff <number>
 }
 ```
 Generates a `addRate` RPC event:
@@ -960,7 +959,11 @@ _id: <string>
 ```
 Optional parameters:
 ```
-object: {id: <string>, name: <string>, tariff: <number>}
+object: { 
+  id: <string>,
+  name: <string>,
+  tariff: <number>
+}
 ```
 Generates a `updateRate` RPC event:
 ```
